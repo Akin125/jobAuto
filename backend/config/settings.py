@@ -1,4 +1,5 @@
 import os
+from datetime import timedelta
 from pathlib import Path
 import dj_database_url
 from dotenv import load_dotenv
@@ -28,6 +29,12 @@ INSTALLED_APPS = [
     "rest_framework.authtoken",
     "corsheaders",
     "core",
+    "apps.candidates",
+    "apps.jobs",
+    "apps.applications",
+    "apps.ai",
+    "apps.documents",
+    "apps.pipeline",
 ]
 
 MIDDLEWARE = [
@@ -88,7 +95,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = os.environ.get("TIME_ZONE", "UTC")
+TIME_ZONE = os.environ.get("TIME_ZONE", "Africa/Lagos")
 USE_I18N = True
 USE_TZ = True
 
@@ -105,12 +112,18 @@ CORS_ALLOWED_ORIGINS = _split_csv(
 # Django REST Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.TokenAuthentication",
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
         "rest_framework.authentication.SessionAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+}
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": False,
 }
 
 # Celery
@@ -124,6 +137,5 @@ CELERY_BEAT_SCHEDULE = {}
 
 # AI provider settings (configurable without code changes)
 AI_PROVIDER = os.environ.get("AI_PROVIDER", "nvidia")
-AI_MODEL = os.environ.get("AI_MODEL", "nvidia/nemotron-3.5-lightning")
+AI_MODEL = os.environ.get("AI_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "")
-

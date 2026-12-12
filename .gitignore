@@ -15,6 +15,7 @@ backend/media/
 # Node / Next.js
 frontend/node_modules/
 frontend/.next/
+frontend/.next-jobagent/
 frontend/out/
 frontend/build/
 *.log
@@ -26,3 +27,8 @@ Thumbs.db
 .idea/
 ref/
 !ref/plan.md
+
+
+.next-jobagent/
+
+

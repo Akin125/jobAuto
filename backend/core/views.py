@@ -7,5 +7,4 @@ from rest_framework.response import Response
 @permission_classes([AllowAny])
 def health_check(request):
     """Return service health status."""
-    return Response({"status": "ok"})
-
+    return Response({"ok": True})
